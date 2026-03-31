@@ -1,0 +1,16 @@
+{
+  "name": "strategic-divine",
+  "private": true,
+  "workspaces": [
+    "packages/engine",
+    "packages/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @strategic-divine/engine",
+    "build": "npm run build -w @strategic-divine/engine && npm run build -w @strategic-divine/server && npm run build -w @strategic-divine/web",
+    "test": "npm run test -w @strategic-divine/engine",
+    "dev:server": "npm run dev -w @strategic-divine/server",
+    "dev:web": "npm run dev -w @strategic-divine/web"
+  }
+}
